@@ -729,10 +729,108 @@ glass-button{
 
 </head>
 
+<!-- █████ -->
+<!-- SKELETON EXTERNO -->
+
+<div id="skeleton-container">
+  <iframe id="skeleton-frame" title="Skeleton"></iframe>
+</div>
+
+<style>
+#skeleton-container {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #0f1219;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .5s ease, visibility .5s ease;
+}
+
+#skeleton-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+#skeleton-container.oculto {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#after-element {
+  display: none;
+}
+</style>
+
+<script>
+(() => {
+
+  const URL_HTML =
+    "https://raw.githubusercontent.com/SkeletonORACLE/HomeAstroSK/refs/heads/main/index.html";
+
+  const container =
+    document.getElementById("skeleton-container");
+
+  const frame =
+    document.getElementById("skeleton-frame");
+
+  // Guardar automáticamente el título original
+  const tituloOriginal = document.title;
+
+  // Mostrar título fijo del esqueleto
+  document.title = "█████ ";
+
+  // Cargar el esqueleto externo
+  fetch(URL_HTML)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status);
+      }
+      return response.text();
+    })
+    .then(html => {
+      frame.srcdoc = html;
+    })
+    .catch(error => {
+      console.error("Error cargando Skeleton:", error);
+    });
+
+  // Esperar a que termine la carga de la página original
+  window.addEventListener("load", () => {
+
+    // Recuperar automáticamente el título original
+    document.title = tituloOriginal;
+
+    // Ocultar el esqueleto
+    setTimeout(() => {
+      container.classList.add("oculto");
+    }, 200);
+
+    // Mostrar el anuncio cinco segundos después
+    setTimeout(() => {
+      const anuncio =
+        document.getElementById("after-element");
+
+      if (anuncio) {
+        anuncio.style.display = "block";
+      }
+    }, 5000);
+
+  }, { once: true });
+
+})();
+</script>
+
+<!-- █████ -->
+
 <body>
 <main>
     
 <!-- Ad -->
+<div id="after-element">
 <details class="ad-container" open>
   <summary></summary>
 
@@ -750,6 +848,7 @@ glass-button{
 
   </div>
 </details>
+</div>
 <!-- /Ad -->
 
 <h1>Planetas por casas astrológicas</h1>
@@ -757,8 +856,8 @@ glass-button{
 <div class="description">
   Evolución de los planetas por las doce casas en la carta natal.
   Las barras muestran la casa ocupada durante el año y los cambios
-  de posición, incluidas las retrogradaciones.<br><br><font size="20"><a href="https://grupovenus.com/cursos/#conceptos" target="_blank" rel="noopener noreferrer">GUÍA DE SÍMBOLOS</a></font>
-  <br><br><a href="https://grupovenus.com/AYUDATRANSI.HTM" target="_blank" rel="noopener noreferrer">Conoce la duración de tránsito por aspecto y casa de cada planeta para ayudarte en su búsqueda.</a>
+  de posición, incluidas las retrogradaciones.<br><br><font size="20"><a href="https://oracleibmaisd0-droid.github.io/REDIRECTgrupovenusSymbol/" target="_blank" rel="noopener noreferrer">GUÍA DE SÍMBOLOS</a></font>
+  <br><br><a href="https://oracleibmaisd0-droid.github.io/REDIRECTgrupovenusTable/" target="_blank" rel="noopener noreferrer">Conoce la duración de tránsito por aspecto y casa de cada planeta para ayudarte en su búsqueda.</a>
   <br><br>Un proyecto de <a href="https://oracleweb.netlify.app">Oracle Web</a>.
 </div>
 
